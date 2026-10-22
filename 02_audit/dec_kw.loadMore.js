@@ -1,0 +1,1 @@
+(function(){/*9ee3cba7*/try{var ps=getCurrentPages();var p=ps[ps.length-1];if(typeof p.loadMore==='function'){p.loadMore();return 'loadMore';}if(typeof p.onScrollViewBottom==='function'){p.onScrollViewBottom();return 'onScrollViewBottom';}if(typeof p.onReachBottom==='function'){p.onReachBottom();return 'onReachBottom';}return 'no-fn';}catch(e){return 'ERR:'+(e&&e.message);}})()

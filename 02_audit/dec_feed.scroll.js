@@ -1,0 +1,1 @@
+(function(){/*591e2d7e*/try{var p=getCurrentPages().pop();if(typeof p.onReachBottom==='function')p.onReachBottom();else if(typeof p.onScrollLower==='function')p.onScrollLower();var d=p.data||{};return (d.list||d.visualList||d.feedList||[]).length;}catch(e){return -1;}})()

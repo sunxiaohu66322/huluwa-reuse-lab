@@ -1,0 +1,9 @@
+{
+  "name": "huluwa",
+  "version": "2.0.0",
+  "description": "葫芦娃-微店截流",
+  "main": "main.js",
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

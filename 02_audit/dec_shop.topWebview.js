@@ -1,0 +1,1 @@
+(function(){/*ebcb6a19*/try{var ps=getCurrentPages();var p=ps[ps.length-1];return String((p&&p.__wxWebviewId__)!=null?p.__wxWebviewId__:-1);}catch(e){return '-1';}})()

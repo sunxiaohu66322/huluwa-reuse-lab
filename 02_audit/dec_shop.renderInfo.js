@@ -1,0 +1,1 @@
+(function(){/*0def60ab*/try{if(typeof document==='undefined')return JSON.stringify({dom:0});var g=(function(){return this;})();var wv=g.__webviewId__;var plc=document.querySelectorAll('.productListCard--product-list__item').length;return JSON.stringify({dom:1,wv:(wv==null?-1:wv),plc:plc});}catch(e){return JSON.stringify({dom:0});}})()

@@ -1,0 +1,19 @@
+{
+  "note": "baseline-37字段本地解析-无视频-已验证",
+  "files": [
+    {
+      "path": "app_reuse\\resources\\app\\src\\auth\\authClient.js",
+      "file": "app_reuse__resources__app__src__auth__authClient.js",
+      "sha256": "E9B8859A9EF00061A70E2BED31D62093177C3009B448EDBAC45E619DC85E8AF9",
+      "bytes": 16434
+    },
+    {
+      "path": "02_audit\\server-scripts-dump.json",
+      "file": "02_audit__server-scripts-dump.json",
+      "sha256": "9D5EBA10FD703B45B87682B9133A07F7AFE3AADDF586B37A2F141A6638C11065",
+      "bytes": 22357
+    }
+  ],
+  "id": "20261023-032048_baseline-37字段本地解析-无视频-已验证",
+  "createdAt": "2026-10-23T03:20:48"
+}

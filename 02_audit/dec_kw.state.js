@@ -1,0 +1,1 @@
+(function(){/*b08acae6*/try{var ps=getCurrentPages();var p=ps[ps.length-1];var d=p.data||{};var pl=d.productList||d.searchResultList||[];return JSON.stringify({len:pl.length,hasMore:(d.hasMore!==false),loading:!!(d.loading||d.bottomLoading)});}catch(e){return 'ERR';}})()

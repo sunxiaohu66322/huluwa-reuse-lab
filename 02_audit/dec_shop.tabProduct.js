@@ -1,0 +1,1 @@
+(function(){/*138326d7*/try{var p=getCurrentPages().pop();var at=p.data&&p.data.activeTab;if(at===1)return 'already';if(typeof p.handleTabsItemChange==='function'){p.handleTabsItemChange({detail:{index:1}});return 'switched';}return 'no-fn';}catch(e){return 'ERR:'+(e&&e.message);}})()

@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "server": "http://1.12.52.113:8787",
+  "serverPub": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwN54yeuplky3TiDGJbvs\nI83ISNuKcJs3UwPOlKg5Ly5Wq0qz3B1ll2xCGa3d6t7zi9ZrTS+7uESr24GYNgo1\nKqArctbxOwqZ9IHNP6VTpYPoXlB0jRZP9dnIWoMnaYUcLSG/Lyg2egFw0qWYRsD4\nquVSIe5DiSubvGmUTYrjieVEmN/GlwOGnPAPXhIYEELEa1gGrGuF+Bksevpy8TYb\nhzVmi/a5QTX7wO206YmqsAm55WaAHPlc6iu4Z57lemYpto1cSpLMvoXdy+YiQWdC\nx1OuwXSD4GIqGnWkkiGlsTnTQOsnMQfGCWZnUxV8LeTGD2vt+CwIpKceZOulwUjA\nPwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "appVersion": "1.0.1.3"
+}

@@ -1,0 +1,25 @@
+{
+  "note": "v2-视频采集+上微模板导出按钮",
+  "createdAt": "2026-10-23T03:24:51",
+  "files": [
+    {
+      "path": "app_reuse\\resources\\app\\src\\auth\\authClient.js",
+      "file": "app_reuse__resources__app__src__auth__authClient.js",
+      "sha256": "F0A72F86093A7C371747D7FC23BD146A260256767E5B92CB531CCDCA1249F29B",
+      "bytes": 17403
+    },
+    {
+      "path": "02_audit\\server-scripts-dump.json",
+      "file": "02_audit__server-scripts-dump.json",
+      "sha256": "685DF7399C35BE17C46FE8D9405E1827345F653E5682C4D0DC61D4BD0A7AA303",
+      "bytes": 26085
+    },
+    {
+      "path": "app_reuse\\resources\\proxy\\ui.html",
+      "file": "app_reuse__resources__proxy__ui.html",
+      "sha256": "04F145C6FF98CE4F35BD6C10D2247C1E6B4FBFB8557FDC681CDC77B52D231A9A",
+      "bytes": 298688
+    }
+  ],
+  "id": "20261023-032451_v2-视频采集+上微模板导出按钮"
+}

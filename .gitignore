@@ -1,0 +1,44 @@
+# ────────────────────────────────────────────────
+# 白名单式：默认忽略一切，只放行要纳管的源码与文档。
+# 原因：app_reuse/ 下 613MB 全是 Electron 运行时与破解后的 exe/dll，
+#       真正改动过的源码只有 resources/app/src（0.1MB）+ proxy/ui.html。
+# ────────────────────────────────────────────────
+*
+
+# 根级文档与配置
+!/.gitignore
+!/*.md
+!/README*
+
+# 工具脚本（CDP / 设备流 / 探针）
+!/tools
+!/tools/**
+# 但设备流临时凭据绝不入库
+/tools/.gh_device.json
+/tools/.gh_token*
+/tools/*token*.txt
+
+# 版本快照与改动说明
+!/_versions
+!/_versions/**
+
+# 审计产物（纯文本）
+!/02_audit
+!/02_audit/**
+
+# ── 应用源码（唯一要跟的代码） ──
+!/app_reuse
+/app_reuse/*
+!/app_reuse/resources
+/app_reuse/resources/*
+!/app_reuse/resources/app
+/app_reuse/resources/app/*
+!/app_reuse/resources/app/src
+!/app_reuse/resources/app/src/**
+!app_reuse/resources/app/main.js
+!app_reuse/resources/app/package.json
+
+# ── 本地服务前端 ──
+!/app_reuse/resources/proxy
+/app_reuse/resources/proxy/*
+!app_reuse/resources/proxy/ui.html

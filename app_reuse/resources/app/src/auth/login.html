@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>葫芦娃采集 · 登录</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  :root { --red: #d64545; --red2: #b93a3a; --card: #ffffff; --line: #e5e7eb;
+    --txt: #33383f; --dim: #9aa0a8; --soft: #f3f4f6; }
+  html, body { height: 100%; color: var(--txt); font: 14px "Microsoft YaHei", sans-serif;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f4f6 100%); }
+
+  .bar { height: 34px; display: flex; align-items: center; -webkit-app-region: drag; padding: 0 6px 0 14px; }
+  .bar .t { font-size: 12px; color: var(--dim); }
+  .bar .sp { flex: 1; }
+  .bar button { -webkit-app-region: no-drag; width: 30px; height: 26px; background: transparent; border: 0; color: #aab0b8; font-size: 15px; cursor: pointer; border-radius: 5px; }
+  .bar button:hover { background: rgba(0,0,0,.05); color: var(--txt); }
+  .bar button.x:hover { background: var(--red); color: #fff; }
+
+  .body { padding: 18px 34px 30px; text-align: center; }
+  .logo { width: 66px; height: 66px; border-radius: 16px; object-fit: cover; display: block;
+    margin: 4px auto 12px; background: #eee; box-shadow: 0 5px 16px rgba(0,0,0,.12); }
+  h1 { font-size: 20px; margin-bottom: 4px; color: #2c3038; letter-spacing: .5px; }
+  .sub { color: var(--dim); font-size: 12px; margin-bottom: 24px; }
+
+  label { display: block; text-align: left; color: #8a909a; font-size: 12px; margin: 0 0 6px 2px; }
+  input { width: 100%; background: var(--card); border: 1px solid var(--line); color: var(--txt);
+    border-radius: 9px; padding: 12px 14px; font: inherit; letter-spacing: 1px; outline: none; text-align: center;
+    text-transform: uppercase; -webkit-app-region: no-drag; user-select: text; }
+  input:focus { border-color: #b6bcc4; box-shadow: 0 0 0 3px rgba(90,100,115,.08); }
+  input::placeholder { color: #c4c9d0; letter-spacing: 0; text-transform: none; }
+
+  button.go { width: 100%; margin-top: 18px; background: var(--red); color: #fff; border: 0; border-radius: 9px;
+    padding: 12px; font: inherit; font-size: 15px; cursor: pointer; -webkit-app-region: no-drag; transition: background .15s; }
+  button.go:hover { background: var(--red2); }
+  button.go:disabled { opacity: .6; cursor: default; }
+
+  .tutlink { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--red); cursor: pointer; -webkit-app-region: no-drag; }
+  .tutlink:hover { text-decoration: underline; }
+  /* 提示区要能选中复制：窗口是无边框的，默认整片都是拖动区，鼠标一拖就在挪窗口而不是选字 */
+  .err { color: var(--red); font-size: 12px; min-height: 16px; margin-top: 10px; line-height: 1.6;
+    -webkit-app-region: no-drag; user-select: text; cursor: text; word-break: break-all; }
+  .err .errlink { color: var(--red); text-decoration: underline; cursor: pointer; }
+  .err .errlink:hover { color: var(--red2); }
+  .machine { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .machine .l { color: #8a909a; font-size: 11px; margin-bottom: 5px; }
+  .machine .code { font-family: Consolas, monospace; font-size: 12px; color: #5b616b; letter-spacing: .5px;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 8px 8px; cursor: pointer; user-select: text; }
+  .machine .code:hover { border-color: #b6bcc4; }
+  .machine .unbindlink { display: inline-block; margin-top: 10px; font-size: 12px; color: #8a909a; cursor: pointer; -webkit-app-region: no-drag; }
+  .machine .unbindlink:hover { color: #5b616b; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span class="t">葫芦娃采集</span>
+    <span class="sp"></span>
+    <button id="min">—</button>
+    <button class="x" id="close">✕</button>
+  </div>
+  <div class="body">
+    <img class="logo" id="logoImg" alt="">
+    <h1>葫芦娃采集</h1>
+    <div class="sub">请输入卡密激活使用</div>
+
+    <label>卡密</label>
+    <input id="code" placeholder="请输入卡密" maxlength="32" autofocus autocomplete="off">
+    <button class="go" id="go">登录</button>
+    <a class="tutlink" id="tutLink">不会用？点此查看使用教程</a>
+    <div class="err" id="err"></div>
+
+    <div class="machine">
+      <div class="l">本机机器码</div>
+      <div class="code" id="machine" title="点击复制">读取中…</div>
+      <a class="unbindlink" id="unbindLink">换了新电脑？点此解绑旧设备</a>
+    </div>
+  </div>
+
+<script>const _0x248b69=_0x4fb3;(function(_0x1414db,_0xb9e7af){const _0x2957a8=_0x4fb3,_0x1aae6b=_0x1414db();while(!![]){try{const _0x5b3637=-parseInt(_0x2957a8(0xad))/0x1*(-parseInt(_0x2957a8(0xee))/0x2)+-parseInt(_0x2957a8(0xe9))/0x3+parseInt(_0x2957a8(0xc1))/0x4+parseInt(_0x2957a8(0xd1))/0x5*(parseInt(_0x2957a8(0xd0))/0x6)+parseInt(_0x2957a8(0xdf))/0x7+parseInt(_0x2957a8(0xb6))/0x8+parseInt(_0x2957a8(0xd5))/0x9*(-parseInt(_0x2957a8(0xe2))/0xa);if(_0x5b3637===_0xb9e7af)break;else _0x1aae6b['push'](_0x1aae6b['shift']());}catch(_0x39582d){_0x1aae6b['push'](_0x1aae6b['shift']());}}}(_0x4e5b,0xa9046));const {ipcRenderer,clipboard}=require(_0x248b69(0xbb)),$=_0x3452c4=>document[_0x248b69(0xc9)](_0x3452c4);ipcRenderer['on'](_0x248b69(0xcd),(_0x33981c,_0x5de5eb)=>{const _0xada362=_0x248b69;$(_0xada362(0xda))['textContent']=_0x5de5eb[_0xada362(0xda)]||'未知';if(_0x5de5eb[_0xada362(0xbe)])$(_0xada362(0xe3))[_0xada362(0xb9)]=_0x5de5eb[_0xada362(0xbe)];_0x5de5eb[_0xada362(0xe6)]&&($(_0xada362(0xd7))[_0xada362(0xb0)]=_0x5de5eb[_0xada362(0xe6)],$(_0xada362(0xd7))['select']());});function showMsg(_0x167e02,_0x4bf06b){const _0xa97630=_0x248b69,_0x271656=$(_0xa97630(0xd6));_0x271656[_0xa97630(0xb4)][_0xa97630(0xe7)]=_0x4bf06b,_0x271656[_0xa97630(0xc3)]='';const _0x19974d=/(https?:\/\/[^\s，。]+)/g;let _0x11e9d8=0x0,_0x5e576d;while(_0x5e576d=_0x19974d[_0xa97630(0xdb)](_0x167e02)){if(_0x5e576d['index']>_0x11e9d8)_0x271656['appendChild'](document[_0xa97630(0xe4)](_0x167e02[_0xa97630(0xea)](_0x11e9d8,_0x5e576d[_0xa97630(0xac)])));const _0x2d6837=document[_0xa97630(0xc0)]('a');_0x2d6837['className']=_0xa97630(0xec),_0x2d6837[_0xa97630(0xc3)]=_0x5e576d[0x1],_0x2d6837[_0xa97630(0xef)]='点击打开下载页；右键复制链接',_0x2d6837[_0xa97630(0xb8)]=()=>ipcRenderer[_0xa97630(0xaf)](_0xa97630(0xc4),_0x5e576d[0x1]),_0x2d6837[_0xa97630(0xb7)]=_0x3e3751=>{const _0x594c07=_0xa97630;_0x3e3751[_0x594c07(0xc2)](),clipboard[_0x594c07(0xd3)](_0x5e576d[0x1]);const _0x5ce7e8=_0x2d6837[_0x594c07(0xc3)];_0x2d6837[_0x594c07(0xc3)]='链接已复制\x20✓',setTimeout(()=>{_0x2d6837['textContent']=_0x5ce7e8;},0x4b0);},_0x271656['appendChild'](_0x2d6837),_0x11e9d8=_0x5e576d[_0xa97630(0xac)]+_0x5e576d[0x1]['length'];}if(_0x11e9d8<_0x167e02[_0xa97630(0xdc)])_0x271656[_0xa97630(0xb2)](document['createTextNode'](_0x167e02[_0xa97630(0xea)](_0x11e9d8)));}ipcRenderer['on'](_0x248b69(0xd8),(_0x8b25e0,_0x50aca0)=>{const _0x158af5=_0x248b69;$('go')['disabled']=![],$('go')['textContent']='登录';if(!_0x50aca0['ok'])showMsg(_0x50aca0['msg']||_0x158af5(0xf0),_0x158af5(0xde));}),ipcRenderer['on'](_0x248b69(0xcf),(_0xa10deb,_0x371b4e)=>{const _0x57f5bb=_0x248b69;$(_0x57f5bb(0xcb))[_0x57f5bb(0xc3)]=_0x57f5bb(0xdd);if(_0x371b4e['ok']){let _0x1ef282=_0x57f5bb(0xe5);if(_0x371b4e[_0x57f5bb(0xba)]>0x0)_0x1ef282+=_0x57f5bb(0xc7)+_0x371b4e[_0x57f5bb(0xba)]+'\x20天有效期）';showMsg(_0x1ef282,_0x57f5bb(0xca));}else showMsg(_0x371b4e[_0x57f5bb(0xbd)]||_0x57f5bb(0xd9),_0x57f5bb(0xde));});function submit(){const _0x3b78f6=_0x248b69,_0x4c7413=$(_0x3b78f6(0xd7))[_0x3b78f6(0xb0)][_0x3b78f6(0xc8)]();if(_0x4c7413[_0x3b78f6(0xdc)]<0x8){$(_0x3b78f6(0xd6))[_0x3b78f6(0xc3)]='请输入完整卡密';return;}$(_0x3b78f6(0xd6))[_0x3b78f6(0xc3)]='',$('go')[_0x3b78f6(0xbf)]=!![],$('go')['textContent']='验证中…',ipcRenderer[_0x3b78f6(0xaf)](_0x3b78f6(0xb1),_0x4c7413);}$('go')[_0x248b69(0xb8)]=submit,$(_0x248b69(0xd7))['addEventListener'](_0x248b69(0xd4),_0x1fdeef=>{const _0xfce881=_0x248b69;if(_0x1fdeef['key']===_0xfce881(0xe1))submit();}),$(_0x248b69(0xd7))['addEventListener'](_0x248b69(0xcc),_0x181697=>{const _0x590018=_0x248b69;_0x181697[_0x590018(0xeb)]['value']=_0x181697[_0x590018(0xeb)][_0x590018(0xb0)][_0x590018(0xed)]()[_0x590018(0xc5)](/[^0-9A-Z_]/g,'')[_0x590018(0xea)](0x0,0x20);}),$(_0x248b69(0xda))[_0x248b69(0xb8)]=()=>{const _0xaad02b=_0x248b69;clipboard['writeText']($('machine')[_0xaad02b(0xc3)]),$('machine')['textContent']+='\x20✓',setTimeout(()=>{const _0x22d9bf=_0xaad02b;$(_0x22d9bf(0xda))[_0x22d9bf(0xc3)]=$('machine')[_0x22d9bf(0xc3)][_0x22d9bf(0xc5)]('\x20✓','');},0x320);},$(_0x248b69(0xcb))[_0x248b69(0xb8)]=()=>{const _0x430010=_0x248b69,_0x543455=$(_0x430010(0xd7))[_0x430010(0xb0)][_0x430010(0xc8)]();if(_0x543455['length']<0x8){$(_0x430010(0xd6))['style']['color']=_0x430010(0xde),$(_0x430010(0xd6))[_0x430010(0xc3)]=_0x430010(0xb5);return;}if(!confirm(_0x430010(0xb3)))return;$(_0x430010(0xd6))[_0x430010(0xb4)]['color']='#8b929e',$(_0x430010(0xd6))['textContent']=_0x430010(0xd2),$(_0x430010(0xcb))[_0x430010(0xc3)]='解绑中…',ipcRenderer[_0x430010(0xaf)](_0x430010(0xe8),_0x543455);},$(_0x248b69(0xbc))[_0x248b69(0xb8)]=()=>ipcRenderer[_0x248b69(0xaf)](_0x248b69(0xc6)),$(_0x248b69(0xae))[_0x248b69(0xb8)]=()=>ipcRenderer[_0x248b69(0xaf)](_0x248b69(0xce)),$(_0x248b69(0xe0))[_0x248b69(0xb8)]=()=>ipcRenderer[_0x248b69(0xaf)]('auth-cancel');function _0x4fb3(_0x3431ec,_0x251c11){_0x3431ec=_0x3431ec-0xac;const _0x4e5b17=_0x4e5b();let _0x4fb3ec=_0x4e5b17[_0x3431ec];if(_0x4fb3['yulnSV']===undefined){var _0x524c00=function(_0x123685){const _0x1bffbb='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x2d8af5='',_0x3452c4='';for(let _0x33981c=0x0,_0x5de5eb,_0x167e02,_0x4bf06b=0x0;_0x167e02=_0x123685['charAt'](_0x4bf06b++);~_0x167e02&&(_0x5de5eb=_0x33981c%0x4?_0x5de5eb*0x40+_0x167e02:_0x167e02,_0x33981c++%0x4)?_0x2d8af5+=String['fromCharCode'](0xff&_0x5de5eb>>(-0x2*_0x33981c&0x6)):0x0){_0x167e02=_0x1bffbb['indexOf'](_0x167e02);}for(let _0x271656=0x0,_0x19974d=_0x2d8af5['length'];_0x271656<_0x19974d;_0x271656++){_0x3452c4+='%'+('00'+_0x2d8af5['charCodeAt'](_0x271656)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x3452c4);};_0x4fb3['usufNV']=_0x524c00,_0x4fb3['iBYHGD']={},_0x4fb3['yulnSV']=!![];}const _0x1e734f=_0x4e5b17[0x0];_0x4fb3['PbHgkp']!==_0x1e734f&&(_0x4fb3['iBYHGD']={},_0x4fb3['PbHgkp']=_0x1e734f);const _0x2da9fd=_0x4fb3['iBYHGD'][_0x3431ec];return _0x2da9fd===undefined?(_0x4fb3ec=_0x4fb3['usufNV'](_0x4fb3ec),_0x4fb3['iBYHGD'][_0x3431ec]=_0x4fb3ec):_0x4fb3ec=_0x2da9fd,_0x4fb3ec;}function _0x4e5b(){const _0x2980d3=['mJC3mdzdv0TPC1a','DgL0Bgu','55M75B2v5AsX6lsL','Aw5KzxG','nZDLDM5JAxC','BwLU','C2vUza','DMfSDwu','yxv0Ac1SB2DPBG','yxbWzw5Kq2HPBgq','5O2I5PY66kEJ57Ur77YA6kEJ6zMK6k+L5y2H5A+g5lIo5PEN55s16isr55Qe57Ur5A6A77Ym5lMl5zco5y+V5zYO5PAW55s16isr55M75B2v44cccUAZQoAeJ++8MUINO+E7KEs8MUAmIEwqJUwpSoIUVUE9RUAjO+MzPos4GowUMUACIEAvIoACN++8IoMySUATOUA7PEEuQo+8IEoaGGOk56gU5A6A6kEJ57Ur5zcx77YF','C3r5Bgu','6k+35ywi5zYO5lIk5PA55AgR5ywL6kAb6kEJ57Ur55Qe5y2H5A+g','nda1ntm2ofLfAuvnAa','B25JB250zxH0BwvUDq','B25JBgLJAW','C3jJ','CgvUywX0Eq','zwXLy3rYB24','Dhv0tgLUAW','BxnN','AwnVBG','zgLZywjSzwq','y3jLyxrLrwXLBwvUDa','mZu2ote1nK9yyKD2DW','ChjLDMvUDerLzMf1Bhq','Dgv4DenVBNrLBNq','yxv0Ac1VCgvUlxvYBa','CMvWBgfJzq','yxv0Ac10DxrVCMLHBa','77Yi5BEY5OMJ6zMKia','DhjPBq','z2v0rwXLBwvUDej5swq','iZnMytq2yq','Dw5IAw5KtgLUAW','Aw5WDxq','Bg9NAw4TAw5PDa','yxv0Ac1TAw4','Dw5IAw5KlxjLC3vSDa','mtyYnZmYuMzRqwDN','mtblBNr6weW','5Q2J5zYO6kEJ57Ur4OcM','D3jPDgvuzxH0','A2v5zg93BG','mJD5uvv1uNa','zxjY','y29Kzq','Bg9NAw4TCMvZDwX0','6kEJ57Ur5AsX6lsL','BwfJAgLUzq','zxHLyW','BgvUz3rO','5O2I5lQg5PAW55s16isr77YF54k55Q2K6kEJ57Ur5PEN6k6+5Ash','DMfYkc0TCMvKkq','mtq4nZK2mMTUAwPqva','y2XVC2u','rw50zxi','nJy0ntq5mg5izKT4yG','Bg9NB0LTzW','y3jLyxrLvgv4De5Vzgu','6kEJ57Ur5OIq5yQF77Ym546W5zYO5y+V5zYO5PYS55s16isr6l6t5ywL5y2H5A+g55M75B2v','BgfZDenHCMq','y29SB3i','yxv0Ac11BMjPBMq','mtqWmJGWELf6z2jk','C2XPy2u','DgfYz2v0','zxjYBgLUAW','Dg9vChbLCKnHC2u'];_0x4e5b=function(){return _0x2980d3;};return _0x4e5b();}</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+'use strict';
+/* ============================================================
+ * B 分支 · 本地授权桩 (local auth stub)
+ * 目的：剥离远程授权与上报，保留原版全部业务功能
+ * 原则：不联网 / 不上报 / 不修改任何原厂逻辑文件
+ * 生成：2026-10-23  配合 server-scripts-dump.json（22 段真实脚本）
+ * 回滚：用同目录 *.orig 覆盖本文件即可
+ * ============================================================ */
+const fs = require('fs');
+const path = require('path');
+
+const LAB = 'D:\\huluwa_reuse_lab';
+const DUMP = path.join(LAB, '02_audit', 'server-scripts-dump.json');
+const LOG  = path.join(LAB, '04_logs', 'auth-stub.log');
+const FAR_EXPIRE = 4102415999;          // 2099-12-31，远期有效
+
+function log(m) {
+  try { fs.appendFileSync(LOG, '[' + new Date().toISOString() + '] ' + m + '\n'); } catch (e) {}
+}
+
+let cfg = { enabled: true, server: 'LOCAL-STUB', serverPub: 'LOCAL-STUB', appVersion: '1.0.1.3' };
+let state = {
+  loaded: false, token: 'B-LOCAL', machine: '', expireAt: FAR_EXPIRE, version: '',
+  scripts: null, scriptVersion: 0, scriptKey: '', scriptEnc: false,
+  lastError: '', update: null, speed: null,
+};
+
+function loadConfig(dir, allowOverride) {
+  state.machine = 'B-LOCAL-STUB';
+  state.expireAt = FAR_EXPIRE;
+  state.loaded = true;
+  try {
+    const d = JSON.parse(fs.readFileSync(DUMP, 'utf8'));
+    if (d && d.scripts && Object.keys(d.scripts).length) {
+      state.scripts = d.scripts;
+      state.scriptKey = d.scriptKey || '';
+      state.scriptVersion = d.scriptVersion || 0;
+      state.scriptEnc = !!d.scriptEnc;
+      log('loadConfig: 载入本地脚本 ' + Object.keys(d.scripts).length + ' 段');
+    } else { log('loadConfig: dump 无脚本'); }
+  } catch (e) { log('loadConfig: dump 读取失败 ' + e.message); }
+  log('loadConfig ok, expireAt=' + FAR_EXPIRE);
+  return cfg;
+}
+
+/* 保持 true —— 这样主启动流程完整走通（showLoginWindow → afterLogin → fetchScripts） */
+function isEnabled() { return true; }
+
+/* 全部远程调用改为本地应答，绝不发起网络请求 */
+function login(code) {
+  log('login(local) card=' + String(code || '').slice(0, 4) + '****');
+  state.token = 'B-LOCAL-' + Date.now().toString(36);
+  state.expireAt = FAR_EXPIRE;
+  state.lastError = '';
+  state.update = { latest: '', minimum: '', updateURL: '', updateNotes: '', notice: '', mustUpdate: false };
+  return Promise.resolve({ ok: true, token: state.token, expireAt: FAR_EXPIRE, mustUpdate: false, notice: '' });
+}
+function unbind() { log('unbind(local)'); return Promise.resolve({ ok: true }); }
+function heartbeat() { return Promise.resolve({ ok: true, notice: '', speed: null }); }
+/* ★ 关键：所有上报（含 detectSniffers 的抓包检测上报 + 截图）在此被吞掉 */
+function report(kind, detail) { log('report(swallowed) kind=' + kind + ' detail=' + String(detail || '').slice(0, 120)); return Promise.resolve({ ok: true }); }
+function fetchScripts() {
+  if (state.scripts && Object.keys(state.scripts).length) {
+    log('fetchScripts → 本地 ' + Object.keys(state.scripts).length + ' 段');
+    return Promise.resolve(state.scripts);
+  }
+  log('fetchScripts → 无脚本');
+  return Promise.resolve(null);
+}
+function parse(o) {
+  /* 原版把 raw 发服务器解析。这里直接回传原始数据，交给本地 parse relay / 本地解析器处理 */
+  log('parse(local) kind=' + (o && o.kind));
+  return Promise.resolve({ ok: true, kind: (o && o.kind) || '', raw: (o && o.raw) || null, local: true });
+}
+function getUpdateInfo() { return Object.assign({ appVersion: cfg.appVersion, server: 'LOCAL-STUB' }, state.update || {}); }
+function setAppVersion(v) { if (v) cfg.appVersion = String(v); }
+
+module.exports = {
+  loadConfig, isEnabled, login, unbind, heartbeat, report, fetchScripts, parse,
+  getUpdateInfo, setAppVersion,
+  getState: () => state,
+  getConfig: () => cfg,
+  getMachine: () => state.machine,
+};

@@ -1,0 +1,1 @@
+(function(){/*abd646eb*/try{var ps=getCurrentPages();var p=ps[ps.length-1];var did='';if(typeof p.onScrollLower==='function'){p.onScrollLower();did='L';}else if(typeof p.onReachBottom==='function'){p.onReachBottom();did='R';}return JSON.stringify({did:did,fin:!!(p.data&&p.data.productFinished)});}catch(e){return 'ERR:'+(e&&e.message);}})()

@@ -1,0 +1,1 @@
+(function(){/*5494ca5d*/try{var ps=getCurrentPages();var p=ps[ps.length-1];var d=p.data||{};var pl=d.productList||d.searchResultList||[];return pl.length;}catch(e){return -1;}})()

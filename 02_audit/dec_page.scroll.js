@@ -1,0 +1,1 @@
+(function(){/*5906922e*/try{if(typeof wx!=='undefined'&&wx.pageScrollTo){wx.pageScrollTo({scrollTop:1e7,duration:150});}return 1;}catch(e){return 0;}})()
